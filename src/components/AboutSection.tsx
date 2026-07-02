@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { MapPin, Sparkles, Heart, CreditCard, UserCheck } from "lucide-react";
 
 export const AboutSection: React.FC = () => {
   return (
@@ -40,21 +41,21 @@ export const AboutSection: React.FC = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
         >
-          <span>each piece is one-of-a-kind — once sold, it's gone</span>
-          <span>chat 8am-9pm | shipping h+1 after payment</span>
-          <span>preloved with love</span>
-          <span>transfer only — price excludes shipping</span>
-          <span>serious buyers only, please</span>
-        </motion.div>
-
-        <motion.div
-          className="mt-8 font-body text-[13px] text-white/50"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-        >
-          ampera, south jakarta
+          {[
+            { text: "each piece is one-of-a-kind — once sold, it's gone", icon: Sparkles },
+            { text: "shipping with love from ampera, south jakarta", icon: MapPin },
+            { text: "preloved with love", icon: Heart },
+            { text: "transfer only — price excludes shipping", icon: CreditCard },
+            { text: "serious buyers only, please", icon: UserCheck },
+          ].map((item, i) => {
+            const Icon = item.icon;
+            return (
+              <div key={i} className="flex items-center gap-2">
+                <Icon size={14} className="text-[#DB619E] shrink-0" />
+                <span>{item.text}</span>
+              </div>
+            );
+          })}
         </motion.div>
       </div>
     </section>

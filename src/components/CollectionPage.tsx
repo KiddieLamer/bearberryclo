@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import products from "../../products.json";
 
 function slugify(text: string): string {
@@ -50,8 +51,8 @@ const ProductCard: React.FC<{ product: Product }> = ({ product }) => {
           loading="lazy"
         />
       </div>
-      <div className="p-2.5">
-        <p className="font-body text-[11px] text-[#111111] leading-snug line-clamp-2 mb-1">
+      <div className="p-2.5 min-h-[68px] flex flex-col justify-between">
+        <p className="font-body text-[11px] text-[#111111] leading-snug line-clamp-2">
           {product.title}
         </p>
         <p className={`font-body text-[13px] font-bold ${product.status === "SOLD" ? "text-black/30" : "text-[#DB619E]"}`}>
@@ -95,12 +96,28 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({ onBack }) => {
         </span>
       </div>
 
-      <div className="px-3 sm:px-4 pb-12 pt-4">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2 sm:gap-3">
-          {currentItems.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        <div className="px-3 sm:px-4 pb-12 pt-4">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={page}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2 sm:gap-3"
+          >
+            {currentItems.map((product, i) => (
+              <motion.div
+                key={product.id}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: i * 0.03, ease: "easeOut" }}
+              >
+                <ProductCard product={product} />
+              </motion.div>
+            ))}
+          </motion.div>
+        </AnimatePresence>
 
         {totalPages > 1 && (
           <div className="flex items-center justify-center gap-2 mt-8">

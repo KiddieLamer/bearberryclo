@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { MapPin } from "lucide-react";
+import { MapPin, Sparkles, Heart, CreditCard, UserCheck } from "lucide-react";
 
 interface NavbarProps {
   onCollectionClick: () => void;
@@ -38,7 +38,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onCollectionClick }) => {
           href="https://s.shopee.co.id/1VxHBcAQkF"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-heading text-[14px] font-medium text-[#111111] px-[14px] py-2 bg-transparent cursor-pointer hover:opacity-70 transition-opacity no-underline"
+          className="font-heading text-[14px] font-medium text-[#EE4D2D] px-[14px] py-2 bg-transparent cursor-pointer hover:opacity-70 transition-opacity no-underline"
         >
           Shopee
         </a>
@@ -46,7 +46,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onCollectionClick }) => {
           href="https://carousell.app.link/vwL68o9wr4b"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-heading text-[14px] font-medium text-[#111111] px-[14px] py-2 bg-transparent cursor-pointer hover:opacity-70 transition-opacity no-underline"
+          className="font-heading text-[14px] font-medium text-[#FF2636] px-[14px] py-2 bg-transparent cursor-pointer hover:opacity-70 transition-opacity no-underline"
         >
           Carousell
         </a>
@@ -93,17 +93,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onCollectionClick }) => {
 
             <div className="flex flex-col items-start gap-3 w-full max-w-[280px]">
               {[
-                "each piece is one-of-a-kind — once sold, it's gone",
-                "chat 8am-9pm | shipping h+1 after payment",
-                "preloved with love",
-                "transfer only — price excludes shipping",
-                "serious buyers only, please",
-              ].map((item, i) => (
-                <div key={i} className="flex items-start gap-3 text-left">
-                  <span className="w-[6px] h-[6px] rounded-full bg-[#DB619E] mt-[6px] shrink-0" />
-                  <span className="font-body text-[13px] text-black/60 leading-relaxed">{item}</span>
-                </div>
-              ))}
+                { text: "each piece is one-of-a-kind — once sold, it's gone", icon: Sparkles },
+                { text: "shipping with love from ampera, south jakarta", icon: MapPin },
+                { text: "preloved with love", icon: Heart },
+                { text: "transfer only — price excludes shipping", icon: CreditCard },
+                { text: "serious buyers only, please", icon: UserCheck },
+              ].map((item, i) => {
+                const Icon = item.icon;
+                return (
+                  <div key={i} className="flex items-start gap-3 text-left">
+                    <Icon size={14} className="text-[#DB619E] mt-[4px] shrink-0" />
+                    <span className="font-body text-[13px] text-black/60 leading-relaxed">{item.text}</span>
+                  </div>
+                );
+              })}
             </div>
 
             <div className="w-full max-w-[240px] border-t border-black/10 my-5" />

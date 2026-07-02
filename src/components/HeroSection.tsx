@@ -1,7 +1,11 @@
 import React from "react";
 import { motion } from "framer-motion";
 
-export const HeroSection: React.FC = () => {
+interface HeroSectionProps {
+  onCollectionClick?: () => void;
+}
+
+export const HeroSection: React.FC<HeroSectionProps> = ({ onCollectionClick }) => {
   const line1Words = ["Discover", "preloved,", "dress", "renewed."];
   const line2Words = ["all", "cute", "stuffs", "with", "good", "quality"];
 
@@ -60,9 +64,9 @@ export const HeroSection: React.FC = () => {
         {/* Spacer for Cards Overlay with absolute chat bubbles above it */}
         <div className="relative mt-10 h-[260px] w-full max-w-[1100px]">
           
-          {/* @coplin bubble */}
+          {/* @preloved bubble */}
           <motion.div
-            className="absolute left-[calc(50%-320px)] top-[-12px] z-[20] bg-[#4D7EFF] px-[18px] py-[8px] rounded-full shadow-lg pointer-events-auto"
+            className="absolute left-4 sm:left-[calc(50%-320px)] sm:translate-x-0 top-[-12px] z-[20] bg-[#4D7EFF] px-3 sm:px-[18px] py-[6px] sm:py-[8px] rounded-full shadow-lg pointer-events-auto"
             variants={bubbleJellyAnimation}
             initial="initial"
             animate="animate"
@@ -70,7 +74,7 @@ export const HeroSection: React.FC = () => {
             transition={{ delay: 3.05 }}
             viewport={{ once: true }}
           >
-            <span className="font-heading text-[15px] font-semibold text-white">
+            <span className="font-heading text-[11px] sm:text-[15px] font-semibold text-white text-center block">
 @preloved
             </span>
             {/* Bubble Tail */}
@@ -84,9 +88,9 @@ export const HeroSection: React.FC = () => {
             />
           </motion.div>
 
-          {/* @andrea bubble */}
+          {/* @thrift bubble */}
           <motion.div
-            className="absolute right-[calc(50%-420px)] top-[-20px] z-[20] bg-[#3DBF7A] px-[18px] py-[8px] rounded-full shadow-lg pointer-events-auto"
+            className="absolute sm:left-auto left-1/3 sm:right-[calc(50%-420px)] sm:translate-x-0 top-[32px] sm:top-[-20px] z-[20] bg-[#3DBF7A] px-3 sm:px-[18px] py-[6px] sm:py-[8px] rounded-full shadow-lg pointer-events-auto"
             variants={bubbleJellyAnimation}
             initial="initial"
             animate="animate"
@@ -94,7 +98,7 @@ export const HeroSection: React.FC = () => {
             transition={{ delay: 3.20 }}
             viewport={{ once: true }}
           >
-            <span className="font-heading text-[15px] font-semibold text-white">
+            <span className="font-heading text-[11px] sm:text-[15px] font-semibold text-white text-center block">
 @thrift
             </span>
             {/* Bubble Tail */}
@@ -126,10 +130,16 @@ export const HeroSection: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 2.4 }}
         >
-          <button className="bg-[#111111] text-white font-heading text-[15px] font-semibold px-7 py-[14px] rounded-full border-none cursor-pointer hover:bg-[#333333] transition-colors shadow-sm active:scale-98">
+          <button
+            onClick={onCollectionClick}
+            className="bg-[#111111] text-white font-heading text-[15px] font-semibold px-7 py-[14px] rounded-full border-none cursor-pointer hover:bg-[#333333] transition-colors shadow-sm active:scale-98"
+          >
             Browse Collection
           </button>
-          <button className="bg-transparent text-[#111111] font-heading text-[15px] font-medium px-5 py-[14px] rounded-full border-none cursor-pointer hover:bg-black/6 transition-colors active:scale-98">
+          <button
+            onClick={() => window.open("https://carousell.app.link/vwL68o9wr4b", "_blank")}
+            className="bg-transparent text-[#111111] font-heading text-[15px] font-medium px-5 py-[14px] rounded-full border-none cursor-pointer hover:bg-black/6 transition-colors active:scale-98"
+          >
             DM to Order
           </button>
         </motion.div>

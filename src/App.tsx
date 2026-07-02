@@ -67,9 +67,9 @@ function App() {
 
       {/* Main Content Sections (One vertical scroll surface) */}
       <div className="relative w-full flex flex-col">
-        <HeroSection />
-        <ECommerceSection />
-        <ClassSection />
+        <HeroSection onCollectionClick={() => setShowCollection(true)} />
+        <ECommerceSection onCollectionClick={() => setShowCollection(true)} />
+        <ClassSection onCollectionClick={() => setShowCollection(true)} />
         <Footer />
       </div>
     </div>

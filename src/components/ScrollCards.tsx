@@ -444,8 +444,8 @@ export const ScrollCards: React.FC<ScrollCardsProps> = ({ containerRef }) => {
               draggable={false}
             />
             <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3 pt-8 pointer-events-none">
-              <p className="text-white text-[11px] font-semibold leading-tight">{products[i].title}</p>
-              <p className="text-white/90 text-[12px] font-bold mt-0.5">{products[i].price}</p>
+              <p className="text-white text-[8px] sm:text-[11px] font-semibold leading-tight">{products[i].title}</p>
+              <p className="text-white/90 text-[8px] sm:text-[12px] font-bold mt-0.5">{products[i].price}</p>
             </div>
           </motion.div>
         );

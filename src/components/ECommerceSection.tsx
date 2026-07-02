@@ -1,7 +1,11 @@
 import React, { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 
-export const ECommerceSection: React.FC = () => {
+interface ECommerceSectionProps {
+  onCollectionClick?: () => void;
+}
+
+export const ECommerceSection: React.FC<ECommerceSectionProps> = ({ onCollectionClick }) => {
   const sectionRef = useRef<HTMLDivElement>(null);
   
   // Track if Section 2 is at least 95% in view
@@ -32,7 +36,7 @@ export const ECommerceSection: React.FC = () => {
         </motion.div>
 
         {/* Headline */}
-        <h2 className="font-heading text-[60px] font-extrabold text-[#111111] leading-[1.05] tracking-[-1.5px] m-0 select-none">
+        <h2 className="font-heading text-[20px] sm:text-[36px] lg:text-[60px] font-extrabold text-[#111111] leading-[1.05] tracking-[-1.5px] m-0 select-none">
           <div className="block">
             {line1.map((word, i) => (
               <motion.span
@@ -85,7 +89,7 @@ export const ECommerceSection: React.FC = () => {
 
         {/* Paragraph */}
         <motion.p
-          className="font-body text-[15px] font-normal text-black/55 leading-[1.65] max-w-[340px] mt-7 text-left"
+          className="font-body text-[11px] sm:text-[15px] font-normal text-black/55 leading-[1.65] max-w-[340px] mt-7 text-left"
           initial={{ opacity: 0, y: 16, filter: "blur(8px)" }}
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true }}
@@ -102,10 +106,16 @@ export const ECommerceSection: React.FC = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.7 }}
         >
-          <button className="bg-[#111111] text-white font-heading text-[15px] font-semibold px-7 py-[14px] rounded-full border-none cursor-pointer hover:bg-[#333333] transition-colors shadow-sm active:scale-98">
+          <button
+            onClick={onCollectionClick}
+            className="bg-[#111111] text-white font-heading text-[11px] sm:text-[15px] font-semibold px-4 sm:px-7 py-[10px] sm:py-[14px] rounded-full border-none cursor-pointer hover:bg-[#333333] transition-colors shadow-sm active:scale-98"
+          >
             Browse Collection
           </button>
-          <button className="bg-transparent text-[#111111] font-heading text-[15px] font-medium px-5 py-[14px] rounded-full border-[1.5px] border-black/15 cursor-pointer hover:bg-black/5 transition-colors active:scale-98">
+          <button
+            onClick={() => window.open("https://carousell.app.link/vwL68o9wr4b", "_blank")}
+            className="bg-transparent text-[#111111] font-heading text-[11px] sm:text-[15px] font-medium px-3 sm:px-5 py-[10px] sm:py-[14px] rounded-full border-[1.5px] border-black/15 cursor-pointer hover:bg-black/5 transition-colors active:scale-98"
+          >
             DM to Order
           </button>
         </motion.div>
@@ -113,15 +123,15 @@ export const ECommerceSection: React.FC = () => {
       </div>
 
       {/* Floating Tag Bubbles overlaying the card cascade */}
-      {/* Howard Tag */}
+      {/* @carousel Tag */}
       <motion.div
-        className="absolute top-[260px] left-[calc(40%+340px)] z-[20] bg-[#DB619E] px-5 py-[9px] rounded-full shadow-lg pointer-events-auto"
+        className="absolute top-[120px] sm:top-[260px] left-1/2 -translate-x-1/2 sm:left-[calc(40%+340px)] sm:translate-x-0 z-[20] bg-[#DB619E] px-3 sm:px-5 py-[6px] sm:py-[9px] rounded-full shadow-lg pointer-events-auto"
         initial={{ opacity: 0, scale: 0.6 }}
         animate={isSectionInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.6 }}
         style={{ originX: 0.5, originY: 1 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
       >
-        <span className="font-heading text-[15px] font-semibold text-white">
+        <span className="font-heading text-[11px] sm:text-[15px] font-semibold text-white text-center block">
           @carousel
         </span>
         {/* Tail */}
@@ -135,23 +145,45 @@ export const ECommerceSection: React.FC = () => {
         />
       </motion.div>
 
-      {/* Robin Tag */}
+      {/* @shopee Tag */}
       <motion.div
-        className="absolute top-[430px] left-[calc(40%+680px)] z-[20] bg-[#111111] px-5 py-[9px] rounded-full shadow-lg pointer-events-auto"
+        className="absolute top-[310px] sm:top-[430px] left-1/2 -translate-x-1/2 sm:left-[calc(40%+680px)] sm:translate-x-0 z-[20] bg-[#111111] px-3 sm:px-5 py-[6px] sm:py-[9px] rounded-full shadow-lg pointer-events-auto"
         initial={{ opacity: 0, scale: 0.6 }}
         animate={isSectionInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.6 }}
-        style={{ originX: 0.15, originY: 1 }}
+        style={{ originX: 0.5, originY: 1 }}
         transition={{ duration: 0.5, ease: "easeOut", delay: 0.15 }}
       >
-        <span className="font-heading text-[15px] font-semibold text-white">
+        <span className="font-heading text-[11px] sm:text-[15px] font-semibold text-white text-center block">
           @shopee
         </span>
         {/* Tail */}
         <div
-          className="absolute bottom-[-9px] left-[20px] w-0 h-0"
+          className="absolute bottom-[-9px] left-1/2 -translate-x-1/2 w-0 h-0"
           style={{
             borderLeft: "8px solid transparent",
             borderRight: "8px solid transparent",
+            borderTop: "10px solid #111111",
+          }}
+        />
+      </motion.div>
+
+      {/* @bearberry Tag */}
+      <motion.div
+        className="absolute top-[120px] right-[180px] z-[20] bg-[#111111] px-[22px] py-[10px] rounded-full shadow-lg pointer-events-auto !hidden sm:!block"
+        initial={{ opacity: 0, scale: 0.6 }}
+        animate={isSectionInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.6 }}
+        style={{ originX: 0.85, originY: 1 }}
+        transition={{ duration: 0.5, ease: "easeOut", delay: 0.3 }}
+      >
+        <span className="font-heading text-[16px] font-semibold text-white">
+          @bearberry
+        </span>
+        {/* Tail */}
+        <div
+          className="absolute bottom-[-9px] right-[24px] w-0 h-0"
+          style={{
+            borderLeft: "8px solid transparent",
+            borderRight: "4px solid transparent",
             borderTop: "10px solid #111111",
           }}
         />

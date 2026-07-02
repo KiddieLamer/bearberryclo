@@ -1,11 +1,27 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
+import products from "../../products.json";
 
-export const ClassSection: React.FC = () => {
+function shuffleArray<T>(arr: T[]): T[] {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const shuffled = shuffleArray(products as { image: string }[]);
+const productSlides = shuffled.slice(0, 10).map((p) => p.image.replace("_progressive_thumbnail.jpg", ".jpg"));
+
+interface ClassSectionProps {
+  onCollectionClick?: () => void;
+}
+
+export const ClassSection: React.FC<ClassSectionProps> = ({ onCollectionClick }) => {
   const [activeSlide, setActiveSlide] = useState(0);
-  const slides = ["/banner-1.png", "/banner-2.png", "/banner-3.png"];
-  
+  const slides = productSlides;
   // Autoplay setInterval with cleanup
   useEffect(() => {
     const timer = setInterval(() => {
@@ -182,10 +198,11 @@ export const ClassSection: React.FC = () => {
             <motion.button
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.2 }}
+              onClick={onCollectionClick}
               className="relative z-[2] bg-white text-[#111111] font-heading text-[15px] font-semibold px-7 py-3 rounded-full border-none cursor-pointer flex items-center gap-2 shadow-md hover:bg-white/95"
             >
               <Play size={14} className="fill-[#111111] text-[#111111]" />
-              Watch
+              Collection
             </motion.button>
           </div>
         </div>
