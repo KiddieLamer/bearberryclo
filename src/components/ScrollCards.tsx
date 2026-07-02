@@ -1,6 +1,51 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, useScroll, useTransform, useMotionValueEvent } from "framer-motion";
 
+const products = [
+  {
+    id: "1447163152",
+    title: "Nathelabel classic paris jadul black hitam",
+    price: "Rp 30,000",
+    image: "https://media.karousell.com/media/photos/products/2026/7/2/nathelabel_classic_paris_jadul_1782974200_e62bf936_progressive_thumbnail.jpg",
+  },
+  {
+    id: "1396851320",
+    title: "Halter tank top atasan ribbed aesthete sage",
+    price: "Rp 40,000",
+    image: "https://media.karousell.com/media/photos/products/2025/10/7/halter_tank_top_atasan_ribbed__1759800532_5795c47c_progressive_thumbnail.jpg",
+  },
+  {
+    id: "1385613885",
+    title: "Sweater crewneck atasan stripes garis y2k grunge",
+    price: "Rp 50,000",
+    image: "https://media.karousell.com/media/photos/products/2025/8/8/sweater_crewneck_atasan_stripe_1754695693_72dddaca_progressive_thumbnail.jpg",
+  },
+  {
+    id: "1226970305",
+    title: "Hardware Outer Cardigan Short Sleeve Lengan Pendek",
+    price: "Rp 67,000",
+    image: "https://media.karousell.com/media/photos/products/2023/4/16/hardware_outer_cardigan_short__1681636009_84983aeb_progressive_thumbnail.jpg",
+  },
+  {
+    id: "1189961898",
+    title: "Cardigan rajut knit pink dusty",
+    price: "Rp 49,000",
+    image: "https://media.karousell.com/media/photos/products/2022/10/11/cardigan_rajut_knit_pink_dusty_1665460022_aa923342_progressive_thumbnail.jpg",
+  },
+  {
+    id: "1436587376",
+    title: "Straight jeans blue denim celana jeans bawahan",
+    price: "Rp 115,000",
+    image: "https://media.karousell.com/media/photos/products/2026/5/7/straight_jeans_blue_denim_cela_1778155761_e940c9bd_progressive_thumbnail.jpg",
+  },
+  {
+    id: "1429595144",
+    title: "Hon & yan shoulder bag square sling bag black",
+    price: "Rp 75,000",
+    image: "https://media.karousell.com/media/photos/products/2026/4/1/hon__yan_shoulder_bag_square_s_1775039619_61d0755c_progressive_thumbnail.jpg",
+  },
+];
+
 // Cubic Bezier curve solver helper
 const smoothEase: [number, number, number, number] = [0.22, 1.0, 0.36, 1.0];
 
@@ -393,11 +438,15 @@ export const ScrollCards: React.FC<ScrollCardsProps> = ({ containerRef }) => {
             }}
           >
             <img
-              src={`/card-${i + 1}.png`}
-              alt={`Card ${i + 1}`}
+              src={products[i].image}
+              alt={products[i].title}
               className="w-full h-full object-cover pointer-events-none"
               draggable={false}
             />
+            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3 pt-8 pointer-events-none">
+              <p className="text-white text-[11px] font-semibold leading-tight">{products[i].title}</p>
+              <p className="text-white/90 text-[12px] font-bold mt-0.5">{products[i].price}</p>
+            </div>
           </motion.div>
         );
       })}

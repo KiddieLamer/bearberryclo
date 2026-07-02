@@ -14,7 +14,7 @@ export const ClassSection: React.FC = () => {
     return () => clearInterval(timer);
   }, [activeSlide, slides.length]);
 
-  const words = ["Gateway", "to", "artist", "people."];
+  const words = ["Find", "your", "next", "favorite."];
 
   const jellyAnimation = {
     initial: { opacity: 0, scaleX: 1, scaleY: 1 },
@@ -54,7 +54,7 @@ export const ClassSection: React.FC = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.55, ease: "easeOut" }}
         >
-          CLASS BY REATHA C. PHELAN
+          CURATED BY BEARBERRY
         </motion.div>
 
         {/* Heading */}
@@ -85,7 +85,7 @@ export const ClassSection: React.FC = () => {
         transition={{ delay: 0.65 }}
       >
         <span className="font-heading text-[16px] font-semibold text-white">
-          @reatha
+@bearberry
         </span>
         {/* Tail */}
         <div

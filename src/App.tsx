@@ -1,13 +1,25 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Navbar } from "./components/Navbar";
 import { ScrollCards } from "./components/ScrollCards";
 import { ScrollIndicator } from "./components/ScrollIndicator";
 import { HeroSection } from "./components/HeroSection";
 import { ECommerceSection } from "./components/ECommerceSection";
 import { ClassSection } from "./components/ClassSection";
+import { Footer } from "./components/Footer";
+import { CollectionPage } from "./components/CollectionPage";
 
 function App() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [showCollection, setShowCollection] = useState(false);
+
+  if (showCollection) {
+    return (
+      <>
+        <Navbar onCollectionClick={() => setShowCollection(false)} />
+        <CollectionPage onBack={() => setShowCollection(false)} />
+      </>
+    );
+  }
 
   return (
     <div
@@ -47,7 +59,7 @@ function App() {
       </div>
 
       {/* Fixed Layout Components */}
-      <Navbar />
+      <Navbar onCollectionClick={() => setShowCollection(true)} />
       <ScrollIndicator />
 
       {/* Global Scroll Cards Overlay */}
@@ -58,6 +70,7 @@ function App() {
         <HeroSection />
         <ECommerceSection />
         <ClassSection />
+        <Footer />
       </div>
     </div>
   );

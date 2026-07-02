@@ -2,8 +2,8 @@ import React from "react";
 import { motion } from "framer-motion";
 
 export const HeroSection: React.FC = () => {
-  const line1Words = ["A", "place", "to", "display"];
-  const line2Words = ["your", "masterpiece."];
+  const line1Words = ["Discover", "preloved,", "dress", "renewed."];
+  const line2Words = ["all", "cute", "stuffs", "with", "good", "quality"];
 
   // Jelly animations for chat bubbles
   const bubbleJellyAnimation = {
@@ -25,7 +25,7 @@ export const HeroSection: React.FC = () => {
       <main className="w-full max-w-[1200px] px-8 pt-[140px] flex flex-col items-center text-center relative z-10">
         
         {/* Animated Headline */}
-        <h1 className="font-heading text-[64px] sm:text-[96px] font-extrabold text-[#111111] leading-[1.0] tracking-[-3px] max-w-[1100px] select-none">
+        <h1 className="font-heading text-[44px] sm:text-[64px] font-extrabold text-[#111111] leading-[1.0] tracking-[-3px] max-w-[1100px] select-none">
           <div className="block mb-2">
             {line1Words.map((word, i) => (
               <motion.span
@@ -39,7 +39,7 @@ export const HeroSection: React.FC = () => {
               </motion.span>
             ))}
           </div>
-          <div className="block">
+          <div className="block text-[#DB619E]">
             {line2Words.map((word, i) => {
               const globalIndex = line1Words.length + i;
               return (
@@ -71,7 +71,7 @@ export const HeroSection: React.FC = () => {
             viewport={{ once: true }}
           >
             <span className="font-heading text-[15px] font-semibold text-white">
-              @coplin
+@preloved
             </span>
             {/* Bubble Tail */}
             <div 
@@ -95,7 +95,7 @@ export const HeroSection: React.FC = () => {
             viewport={{ once: true }}
           >
             <span className="font-heading text-[15px] font-semibold text-white">
-              @andrea
+@thrift
             </span>
             {/* Bubble Tail */}
             <div 
@@ -111,26 +111,26 @@ export const HeroSection: React.FC = () => {
 
         {/* Hero Paragraph */}
         <motion.p
-          className="font-body text-[16px] font-normal text-black/55 leading-[1.6] max-w-[480px] mt-12 text-center"
+          className="font-body text-[16px] font-normal text-black/55 leading-[1.6] max-w-[480px] mt-24 text-center"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 2.2 }}
         >
-          Artists can display their masterpieces, and buyers can discover and purchase works that resonate with them.
+          Cute thrifted pieces for your aesthetic wardrobe.
         </motion.p>
 
         {/* Hero CTA Buttons */}
         <motion.div
-          className="flex items-center gap-4 mt-[28px] pb-20"
+          className="flex items-center gap-4 mt-12 pb-20"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 2.4 }}
         >
           <button className="bg-[#111111] text-white font-heading text-[15px] font-semibold px-7 py-[14px] rounded-full border-none cursor-pointer hover:bg-[#333333] transition-colors shadow-sm active:scale-98">
-            Join for $9.99/m
+            Browse Collection
           </button>
           <button className="bg-transparent text-[#111111] font-heading text-[15px] font-medium px-5 py-[14px] rounded-full border-none cursor-pointer hover:bg-black/6 transition-colors active:scale-98">
-            Read more
+            DM to Order
           </button>
         </motion.div>
 

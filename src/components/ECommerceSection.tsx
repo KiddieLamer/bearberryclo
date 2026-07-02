@@ -7,9 +7,9 @@ export const ECommerceSection: React.FC = () => {
   // Track if Section 2 is at least 95% in view
   const isSectionInView = useInView(sectionRef, { amount: 0.95, once: false });
 
-  const line1 = ["Showcase,", "Sell"];
-  const line2 = ["&", "acquire", "arts", "to"];
-  const line3 = ["our", "marketplace."];
+  const line1 = ["Browse,", "Shop"];
+  const line2 = ["preloved", "fashion", "fresh", "finds"];
+  const line3 = ["at", "BearBerry."];
 
   return (
     <div
@@ -47,7 +47,7 @@ export const ECommerceSection: React.FC = () => {
               </motion.span>
             ))}
           </div>
-          <div className="block text-[#C0392B]">
+          <div className="block text-[#DB619E]">
             {line2.map((word, i) => {
               const globalIndex = line1.length + i;
               return (
@@ -91,7 +91,7 @@ export const ECommerceSection: React.FC = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.5 }}
         >
-          Dynamic community where artists and buyers seamlessly merge. ArtFusion brings together creators and enthusiasts to share creativity.
+          Thrift with purpose, style with heart. Every piece has a story waiting for its next chapter.
         </motion.p>
 
         {/* CTAs */}
@@ -103,10 +103,10 @@ export const ECommerceSection: React.FC = () => {
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.7 }}
         >
           <button className="bg-[#111111] text-white font-heading text-[15px] font-semibold px-7 py-[14px] rounded-full border-none cursor-pointer hover:bg-[#333333] transition-colors shadow-sm active:scale-98">
-            Join for $9.99/m
+            Browse Collection
           </button>
           <button className="bg-transparent text-[#111111] font-heading text-[15px] font-medium px-5 py-[14px] rounded-full border-[1.5px] border-black/15 cursor-pointer hover:bg-black/5 transition-colors active:scale-98">
-            Read more
+            DM to Order
           </button>
         </motion.div>
 
@@ -115,14 +115,14 @@ export const ECommerceSection: React.FC = () => {
       {/* Floating Tag Bubbles overlaying the card cascade */}
       {/* Howard Tag */}
       <motion.div
-        className="absolute top-[260px] left-[calc(40%+340px)] z-[20] bg-[#C0392B] px-5 py-[9px] rounded-full shadow-lg pointer-events-auto"
+        className="absolute top-[260px] left-[calc(40%+340px)] z-[20] bg-[#DB619E] px-5 py-[9px] rounded-full shadow-lg pointer-events-auto"
         initial={{ opacity: 0, scale: 0.6 }}
         animate={isSectionInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.6 }}
         style={{ originX: 0.5, originY: 1 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
       >
         <span className="font-heading text-[15px] font-semibold text-white">
-          @howard
+          @carousel
         </span>
         {/* Tail */}
         <div
@@ -130,7 +130,7 @@ export const ECommerceSection: React.FC = () => {
           style={{
             borderLeft: "8px solid transparent",
             borderRight: "8px solid transparent",
-            borderTop: "10px solid #C0392B",
+            borderTop: "10px solid #DB619E",
           }}
         />
       </motion.div>
@@ -144,7 +144,7 @@ export const ECommerceSection: React.FC = () => {
         transition={{ duration: 0.5, ease: "easeOut", delay: 0.15 }}
       >
         <span className="font-heading text-[15px] font-semibold text-white">
-          @robin
+          @shopee
         </span>
         {/* Tail */}
         <div
